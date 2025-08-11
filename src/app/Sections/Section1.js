@@ -64,11 +64,9 @@ export default function Section1() {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: isLoaded ? 1 : 0, y: isLoaded ? 0 : -20 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="flex items-center justify-between p-6 lg:p-8"
+          className="flex items-center justify-between p-6 lg:p-8 lg:pt-0"
         >
-          <div className="text-white text-xl font-bold">
-            Settle<span className="text-sm align-super">®</span>
-          </div>
+          <img className="w-40 object-contain" src="./logoWtext.png" alt="" />
           <div className="hidden lg:flex items-center space-x-8 text-white">
             <a href="#" className="hover:text-gray-300 transition-colors">
               Studio
