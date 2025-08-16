@@ -32,7 +32,7 @@ export default function Section1() {
     <motion.div
       ref={ref}
       style={{ scaleX }}
-      className="origin-center relative min-h-screen overflow-hidden bg-black rounded-3xl m-3"
+      className="origin-center relative min-h-screen overflow-hidden bg-black rounded-3xl mx-2 mt-16"
     >
       {/* Video Background - Synchronized with content */}
       <motion.video
@@ -56,65 +56,7 @@ export default function Section1() {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className="absolute inset-0 bg-black/40"
       />
-
-      {/* Content */}
       <div className="relative z-10 min-h-screen flex flex-col">
-        {/* Navigation */}
-        <motion.nav
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: isLoaded ? 1 : 0, y: isLoaded ? 0 : -20 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="flex items-center justify-between p-6 lg:p-8 lg:pt-0"
-        >
-          <img className="w-40 object-contain" src="./logoWtext.png" alt="" />
-          <div className="hidden lg:flex items-center space-x-8 text-white">
-            <a href="#" className="hover:text-gray-300 transition-colors">
-              Studio
-            </a>
-            <a href="#" className="hover:text-gray-300 transition-colors">
-              Projects
-            </a>
-            <a href="#" className="hover:text-gray-300 transition-colors">
-              Blog
-            </a>
-            <a href="#" className="hover:text-gray-300 transition-colors">
-              Contact
-            </a>
-          </div>
-
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="lg:hidden text-white"
-          >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </motion.nav>
-
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-black/90 text-white p-6"
-          >
-            <div className="flex flex-col space-y-4">
-              <a href="#" className="hover:text-gray-300 transition-colors">
-                Studio
-              </a>
-              <a href="#" className="hover:text-gray-300 transition-colors">
-                Projects
-              </a>
-              <a href="#" className="hover:text-gray-300 transition-colors">
-                Blog
-              </a>
-              <a href="#" className="hover:text-gray-300 transition-colors">
-                Contact
-              </a>
-            </div>
-          </motion.div>
-        )}
-
         {/* Main Content */}
         <div className="flex-1 flex items-center justify-center px-6 lg:px-8">
           <div className="w-full max-w-[100rem] mx-auto">

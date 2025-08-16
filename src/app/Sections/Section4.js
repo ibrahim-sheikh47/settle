@@ -81,8 +81,8 @@ export default function Section4() {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="flex-1 lg:ml-16"
           >
-            <p className="text-5xl lg:text-6xl font-bold text-[#090909] leading-tight">
-              Proven results for every project,{" "}
+            <p className="text-5xl lg:text-6xl font-semibold text-[#090909] leading-tighter">
+              Proven results for every project, <br />
               <span className="text-[#0A0A0A99]">
                 with a focus on design and functionality.
               </span>
@@ -159,7 +159,7 @@ export default function Section4() {
 
                   {/* Bottom: Description */}
                   <p className="text-[#0A0A0A99] text-sm absolute bottom-10">
-                    We’ve delivered 50+ projects that help companies generate
+                    We’ve delivered 50+ projects that <br /> help companies generate
                     real results.
                   </p>
                 </div>
@@ -198,7 +198,7 @@ export default function Section4() {
 
                   {/* Bottom: Description */}
                   <p className="text-[#0A0A0A99] text-sm absolute bottom-10">
-                    We’ve delivered 50+ projects that help companies generate
+                    We’ve delivered 50+ projects that <br /> help companies generate
                     real results.
                   </p>
                 </div>

@@ -73,7 +73,7 @@ export default function Section2() {
         Leading companies
       </motion.p>
 
-      <div className="relative overflow-hidden w-full max-w-7xl">
+      <div className="relative overflow-hidden w-full max-w-[90rem] mx-auto">
         {/* Logo carousel container */}
         <div className="flex items-center justify-center overflow-hidden h-[200px]">
           <motion.div
@@ -88,7 +88,7 @@ export default function Section2() {
               (company, index) => (
                 <motion.div
                   key={`${company.name}-${index}`}
-                  className="bg-white/90 backdrop-blur-sm min-w-[250px] min-h-[180px] rounded-2xl shadow-xl border border-white/30 flex flex-col items-center justify-center group cursor-pointer relative overflow-hidden"
+                  className="bg-white min-w-[250px] min-h-[180px] rounded-2xl flex flex-col items-center justify-center group cursor-pointer relative overflow-hidden"
                   initial={{ rotateX: 15, scale: 0.9 }}
                   animate={{ rotateX: 0, scale: 1 }}
                   whileHover={{
@@ -155,30 +155,6 @@ export default function Section2() {
                   >
                     {company.name}
                   </motion.span>
-
-                  {/* Floating particles for each container */}
-                  {[...Array(3)].map((_, i) => (
-                    <motion.div
-                      key={i}
-                      className="absolute w-1.5 h-1.5 bg-gradient-to-r rounded-full opacity-40"
-                      animate={{
-                        x: [0, 50, 0],
-                        y: [0, -30, 0],
-                        scale: [1, 1.3, 1],
-                        opacity: [0.4, 0.8, 0.4],
-                      }}
-                      transition={{
-                        duration: 4 + i,
-                        repeat: Infinity,
-                        delay: (index + i) * 0.3,
-                      }}
-                      style={{
-                        left: `${20 + i * 25}%`,
-                        top: `${30 + i * 15}%`,
-                        backgroundColor: "#090909",
-                      }}
-                    />
-                  ))}
 
                   {/* Individual glow effect */}
                   <div

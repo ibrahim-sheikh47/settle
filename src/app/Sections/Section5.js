@@ -76,7 +76,7 @@ export default function Section5() {
 
   return (
     <section
-      className="min-h-screen text-white px-8 py-16 relative rounded-3xl m-3"
+      className="min-h-screen text-white px-8 py-16 relative rounded-3xl w-full"
       style={{
         backgroundImage: "url('/bg-img.jpg')",
         backgroundSize: "cover",
@@ -118,7 +118,7 @@ export default function Section5() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="text-[#737373] font-bold text-4xl"
           >
-            (4)
+            (6)
           </motion.div>
         </div>
 
