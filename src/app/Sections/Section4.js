@@ -6,14 +6,20 @@ import { CirclePlus } from "lucide-react";
 function AnimatedCounter({ value, duration = 2 }) {
   const ref = useRef(null);
   const motionValue = useMotionValue(0);
-  const springValue = useSpring(motionValue, { duration: duration * 1000 });
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  // Convert motionValue into a spring with stiffness/damping
+  const springValue = useSpring(motionValue, {
+    stiffness: 50,
+    damping: 20,
+  });
+
+  const isInView = useInView(ref, { once: true, rootMargin: "-100px" });
 
   useEffect(() => {
     if (isInView) {
-      motionValue.set(value);
+      motionValue.set(value); // will animate smoothly via spring
     }
-  }, [motionValue, isInView, value]);
+  }, [isInView, value, motionValue]);
 
   useEffect(() => {
     springValue.on("change", (latest) => {
@@ -28,17 +34,21 @@ function AnimatedCounter({ value, duration = 2 }) {
   return <span ref={ref} />;
 }
 
-function AnimatedPercentage({ value, duration = 2 }) {
+function AnimatedPercentage({ value }) {
   const ref = useRef(null);
   const motionValue = useMotionValue(0);
-  const springValue = useSpring(motionValue, { duration: duration * 1000 });
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const springValue = useSpring(motionValue, {
+    stiffness: 50,
+    damping: 20,
+  });
+
+  const isInView = useInView(ref, { once: true, rootMargin: "-100px" });
 
   useEffect(() => {
     if (isInView) {
       motionValue.set(value);
     }
-  }, [motionValue, isInView, value]);
+  }, [isInView, value, motionValue]);
 
   useEffect(() => {
     springValue.on("change", (latest) => {
@@ -159,8 +169,8 @@ export default function Section4() {
 
                   {/* Bottom: Description */}
                   <p className="text-[#0A0A0A99] text-sm absolute bottom-10">
-                    We’ve delivered 50+ projects that <br /> help companies generate
-                    real results.
+                    We’ve delivered 50+ projects that <br /> help companies
+                    generate real results.
                   </p>
                 </div>
               </motion.div>
@@ -198,8 +208,8 @@ export default function Section4() {
 
                   {/* Bottom: Description */}
                   <p className="text-[#0A0A0A99] text-sm absolute bottom-10">
-                    We’ve delivered 50+ projects that <br /> help companies generate
-                    real results.
+                    We’ve delivered 50+ projects that <br /> help companies
+                    generate real results.
                   </p>
                 </div>
               </motion.div>
