@@ -5,7 +5,6 @@ import { useState, useRef, useEffect } from "react";
 import { MessageSquare, StepForward } from "lucide-react";
 
 export default function Section11() {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -50,10 +49,12 @@ export default function Section11() {
     <motion.div
       ref={ref}
       style={{ scaleX }}
-      className="origin-center relative min-h-screen overflow-hidden bg-black rounded-3xl mx-2 mt-16 pt-20"
+      className="origin-center relative min-h-screen overflow-hidden bg-black rounded-3xl mx-1 sm:mx-2 mt-8 sm:mt-16 pt-12 sm:pt-20"
     >
       {/* Video Background */}
       <motion.video
+        aria-hidden="true"
+        role="presentation"
         initial={{ opacity: 0 }}
         animate={{ opacity: isLoaded ? 0.8 : 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
@@ -77,22 +78,22 @@ export default function Section11() {
 
       <div className="relative z-10 min-h-screen flex flex-col">
         {/* Main Content */}
-        <div className="flex-1 flex items-center justify-center px-6 lg:px-12 py-20">
-          <div className="max-w-[90rem] mx-auto">
-            <div className="grid lg:grid-cols-2 gap-16 items-start">
+        <div className="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-12 py-12 sm:py-20">
+          <div className="max-w-[90rem] mx-auto w-full">
+            <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-start">
               {/* Left Side - Contact Form */}
               <motion.div
                 initial={{ opacity: 0, x: -50 }}
                 animate={{ opacity: isLoaded ? 1 : 0, x: isLoaded ? 0 : -50 }}
                 transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-                className="bg-white rounded-3xl p-8 shadow-2xl w-[500px] h-[550px] flex flex-col"
+                className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-2xl w-full max-w-[500px] mx-auto lg:mx-0 h-auto lg:h-[550px] flex flex-col order-2 lg:order-1"
               >
                 {/* Brand */}
-                <div className="mb-4">
-                  <h3 className="text-base font-bold text-[#090909] mb-2">
-                    settle®
+                <div className="mb-4 sm:mb-6">
+                  <h3 className="text-sm sm:text-base font-bold text-[#090909] mb-2">
+                    settle
                   </h3>
-                  <h2 className="text-3xl font-bold text-[#090909]">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-[#090909]">
                     Have a project{" "}
                     <span className="text-[#737373]">in mind?</span>
                   </h2>
@@ -119,6 +120,7 @@ export default function Section11() {
                       placeholder="John Doe"
                       className="w-full px-4 py-3 bg-gray-50 border-0 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-200"
                       required
+                      suppressHydrationWarning
                     />
                   </div>
 
@@ -160,6 +162,7 @@ export default function Section11() {
                   </div>
 
                   <button
+                    suppressHydrationWarning={true}
                     type="submit"
                     className="w-full cursor-pointer bg-black text-white py-4 rounded-full font-medium hover:bg-gray-800 transition-colors duration-200 mt-auto"
                   >
@@ -182,24 +185,27 @@ export default function Section11() {
               </motion.div>
 
               {/* Right Side - Content */}
-              <div className="space-y-8">
+              <div className="space-y-6 sm:space-y-8 order-1 lg:order-2">
                 {/* Main Title */}
                 <motion.div
                   initial={{ opacity: 0, y: 50 }}
                   animate={{ opacity: isLoaded ? 1 : 0, y: isLoaded ? 0 : 50 }}
                   transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
+                  className="text-center lg:text-left"
                 >
-                  <h1 className="text-6xl lg:text-9xl font-bold text-white leading-none mb-6">
+                  <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-9xl font-bold text-white leading-none mb-4 sm:mb-6">
                     Let's talk.
                   </h1>
-                  <p className="text-white text-lg lg:text-3xl ">
+                  <p className="text-white text-base sm:text-lg lg:text-3xl">
                     Tell us about your project{" "}
                     <span className="opacity-60">
                       —whether <br /> it's a website, SEO, or marketing.
                     </span>
                   </p>
                 </motion.div>
-                <div className="my-20 border-t border-white opacity-30"></div>
+
+                <div className="my-12 sm:my-16 lg:my-20 border-t border-white opacity-30"></div>
+
                 {/* Feature Boxes */}
                 <motion.div
                   initial={{ opacity: 0, y: 30 }}
@@ -208,10 +214,10 @@ export default function Section11() {
                   className="grid grid-cols-1 md:grid-cols-2 gap-6"
                 >
                   {/* Quick Response */}
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-3">
-                      <MessageSquare className="w-6 h-6 text-white" />
-                      <h3 className="text-white font-semibold text-lg">
+                  <div className="space-y-3 text-center md:text-left">
+                    <div className="flex items-center justify-center md:justify-start space-x-3">
+                      <MessageSquare className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                      <h3 className="text-white font-semibold text-base sm:text-lg">
                         Quick response.
                       </h3>
                     </div>
@@ -222,10 +228,10 @@ export default function Section11() {
                   </div>
 
                   {/* Clear Next Steps */}
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-3">
-                      <StepForward className="w-6 h-6 text-white" />
-                      <h3 className="text-white font-semibold text-lg">
+                  <div className="space-y-3 text-center md:text-left">
+                    <div className="flex items-center justify-center md:justify-start space-x-3">
+                      <StepForward className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                      <h3 className="text-white font-semibold text-base sm:text-lg">
                         Clear next steps.
                       </h3>
                     </div>
@@ -233,35 +239,6 @@ export default function Section11() {
                       After the consultation, we'll provide you <br /> with a
                       detailed plan and timeline.
                     </p>
-                  </div>
-                </motion.div>
-                <motion.div
-                  initial={{ opacity: 0, y: 50 }}
-                  animate={{ opacity: isLoaded ? 1 : 0, y: isLoaded ? 0 : 50 }}
-                  transition={{ duration: 0.6, delay: 0.7, ease: "easeOut" }}
-                  className="flex justify-end"
-                >
-                  <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-6 max-w-sm mt-20">
-                    <div className="flex items-center space-x-4">
-                      {/* <img
-                        src="/placeholder.svg?height=80&width=80"
-                        alt="Founder & CEO"
-                        className="w-20 h-20 rounded-xl object-cover"
-                      /> */}
-                      <div className="flex-1">
-                        <div className="text-sm text-gray-600 mb-1">
-                          Founder & CEO of Settle
-                        </div>
-
-                        <div className="text-lg font-bold text-[#090909] mb-3">
-                          Abdullah Zafar
-                        </div>
-                        <button className="bg-black cursor-pointer text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors flex items-center space-x-2">
-                          <span>{"Let's talk"}</span>
-                          <div className="w-2 h-2 bg-green-400 rounded-full"></div>
-                        </button>
-                      </div>
-                    </div>
                   </div>
                 </motion.div>
               </div>
@@ -274,11 +251,11 @@ export default function Section11() {
           initial={{ opacity: 0 }}
           animate={{ opacity: isLoaded ? 1 : 0 }}
           transition={{ duration: 0.6, delay: 0.8, ease: "easeOut" }}
-          className="p-6 lg:p-8"
+          className="p-4 sm:p-6 lg:p-8"
         >
           <div className="flex flex-col lg:flex-row justify-between items-center space-y-4 lg:space-y-0">
             <div className="text-white text-sm">
-              © 2025 fabrica<span className="text-xs">®</span> Studio
+              © 2025 settle<span className="text-xs"></span>
             </div>
           </div>
         </motion.footer>

@@ -111,7 +111,7 @@ const FlexCardsRow = () => {
   }, [isInView]);
 
   return (
-    <div ref={containerRef} className="w-full py-12 mt-20">
+    <div ref={containerRef} className="w-full py-12 mt-10 lg:mt-20">
       <div className="mx-auto px-4">
         <motion.div
           className="flex flex-col lg:flex-row gap-1"

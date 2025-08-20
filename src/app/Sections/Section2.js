@@ -53,7 +53,7 @@ export default function Section2() {
     <motion.section
       ref={ref}
       style={{ y, opacity }}
-      className="min-h-screen flex flex-col items-center justify-center -mt-30"
+      className="min-h-screen flex flex-col items-center justify-center md:-mt-30 -mt-10"
     >
       <motion.h1
         className="text-6xl font-extrabold text-[#090909] mb-4 -z-10"

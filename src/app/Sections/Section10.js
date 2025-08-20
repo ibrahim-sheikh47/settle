@@ -141,14 +141,14 @@ export default function Section10() {
   ];
 
   return (
-    <section ref={sectionRef} className="mt-30 py-20 px-6 lg:px-12">
+    <section ref={sectionRef} className=" py-20 px-6 lg:px-12">
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-16 lg:gap-24 items-start">
           {/* Left Column - Title */}
           <div className="lg:sticky lg:top-20">
             <motion.h1
               ref={titleRef}
-              className="text-7xl lg:text-8xl font-bold leading-none mb-8"
+              className="text-4xl lg:text-8xl font-bold leading-none mb-8"
               style={{ color: "#090909" }}
             >
               FAQ.
@@ -168,15 +168,16 @@ export default function Section10() {
               <motion.div
                 key={item.id}
                 ref={(el) => (faqItemsRef.current[index] = el)}
-                className="bg-white rounded-xl px-6 py-1"
+                className="bg-white rounded-xl lg:px-6 px-3 py-1"
                 initial={false}
               >
                 <button
+                  suppressHydrationWarning={true}
                   onClick={() => toggleItem(item.id)}
                   className="w-full flex items-center justify-between text-left group py-4 hover:opacity-70 transition-opacity duration-300 cursor-pointer"
                 >
                   <h3
-                    className="text-xs lg:text-sm font-medium pr-8 leading-tight"
+                    className="text-xs lg:text-sm font-medium lg:pr-8 pr-5 leading-tight"
                     style={{ color: "#090909" }}
                   >
                     {item.question}

@@ -76,7 +76,7 @@ export default function Section5() {
 
   return (
     <section
-      className="min-h-screen text-white px-8 py-16 relative rounded-3xl w-full"
+      className="min-h-screen text-white lg:px-8 px-4 py-8 lg:py-16 relative rounded-3xl w-full"
       style={{
         backgroundImage: "url('/bg-img.jpg')",
         backgroundSize: "cover",
@@ -89,7 +89,7 @@ export default function Section5() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
-        <div className="flex items-start mb-16">
+        <div className="lg:flex items-start mb-16">
           {/* What we do badge */}
           <motion.div
             initial={{ opacity: 0, y: -20 }}
@@ -106,9 +106,11 @@ export default function Section5() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="ml-30"
+            className="lg:ml-32 ml-auto lg:mt-0 mt-7"
           >
-            <h2 className="text-7xl lg:text-9xl font-bold">Services.</h2>
+            <h2 className="text-4xl lg:text-9xl font-bold text-center ">
+              Services.
+            </h2>
           </motion.div>
 
           {/* Number indicator */}
@@ -116,7 +118,7 @@ export default function Section5() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-[#737373] font-bold text-4xl"
+            className="text-[#737373] font-bold lg:text-4xl text-xl lg:block hidden"
           >
             (6)
           </motion.div>
@@ -137,19 +139,25 @@ export default function Section5() {
                 className="flex items-center justify-between py-8 cursor-pointer transition-colors duration-300"
                 onClick={() => toggleService(service.id)}
               >
-                <div className="flex items-center gap-8">
-                  <span className="text-white text-lg font-mono">
+                <div className="flex items-center lg:gap-8 gap-4">
+                  <span className="text-white lg:text-lg text-sm">
                     ({service.id})
                   </span>
-                  <h3 className="text-xl lg:text-2xl font-medium">
+                  <h3 className="text-base lg:text-2xl font-medium">
                     {service.title}
                   </h3>
                 </div>
 
                 <motion.button
-                  className="w-12 h-12 rounded-full border border-gray-600 flex items-center justify-center cursor-pointer hover:bg-white hover:text-[#090909] transition-colors duration-300"
+                  suppressHydrationWarning={true}
+                  className="lg:w-12 lg:h-12 w-10 h-10 rounded-full border border-gray-600 flex items-center justify-center cursor-pointer hover:bg-white hover:text-[#090909] transition-colors duration-300"
                   animate={{ rotate: expandedService === service.id ? 45 : 0 }}
                   transition={{ duration: 0.3 }}
+                  aria-label={
+                    expandedService === service.id
+                      ? "Collapse service"
+                      : "Expand service"
+                  }
                 >
                   <Plus />
                 </motion.button>
@@ -165,7 +173,7 @@ export default function Section5() {
                     transition={{ duration: 0.4, ease: "easeInOut" }}
                     className="overflow-hidden"
                   >
-                    <div className="pb-8 pl-16">
+                    <div className="lg:pb-8 pb-4 lg:pl-16">
                       <div className="flex flex-col lg:flex-row gap-8 items-start">
                         {/* Service Image */}
                         <motion.div
@@ -174,7 +182,7 @@ export default function Section5() {
                           transition={{ duration: 0.4, delay: 0.1 }}
                           className="flex-shrink-0"
                         >
-                          <div className="w-32 h-32 rounded-2xl overflow-hidden bg-gray-800/50 backdrop-blur-sm">
+                          <div className="w-24 h-24 rounded-2xl overflow-hidden bg-gray-800/50 backdrop-blur-sm">
                             <img
                               src={service.image || "/placeholder.svg"}
                               alt={service.title}
@@ -184,21 +192,12 @@ export default function Section5() {
                         </motion.div>
 
                         {/* Service Details */}
-                        <div className="flex-1">
-                          <motion.h4
-                            initial={{ y: 20, opacity: 0 }}
-                            animate={{ y: 0, opacity: 1 }}
-                            transition={{ duration: 0.4, delay: 0.2 }}
-                            className="text-2xl lg:text-3xl font-bold mb-4"
-                          >
-                            {service.title}
-                          </motion.h4>
-
+                        <div className="flex-1 max-w-lg">
                           <motion.p
                             initial={{ y: 20, opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
                             transition={{ duration: 0.4, delay: 0.3 }}
-                            className="text-[#737373] text-[16px] font-bold mb-6"
+                            className="text-[#737373] lg:text-[16px] text-sm font-bold lg:mb-6 mb-3"
                           >
                             {service.description}
                           </motion.p>
@@ -209,7 +208,7 @@ export default function Section5() {
                           initial={{ x: 20, opacity: 0 }}
                           animate={{ x: 0, opacity: 1 }}
                           transition={{ duration: 0.4, delay: 0.4 }}
-                          className="flex-shrink-0"
+                          className="flex-shrink-0 lg:ml-auto"
                         >
                           <h5 className="text-[#f5f5f5] text-sm font-medium mb-4">
                             Categories
@@ -247,7 +246,10 @@ export default function Section5() {
           transition={{ duration: 0.6, delay: 0.8 }}
           className="flex justify-center mt-16"
         >
-          <button className="bg-white text-[#090909] px-8 py-4 rounded-full font-medium hover:bg-gray-100 transition-colors duration-300 backdrop-blur-sm cursor-pointer">
+          <button
+            suppressHydrationWarning={true}
+            className="bg-white text-[#090909] px-8 py-4 rounded-full font-medium hover:bg-gray-100 transition-colors duration-300 backdrop-blur-sm cursor-pointer hover:scale-110"
+          >
             Get started
           </button>
         </motion.div>

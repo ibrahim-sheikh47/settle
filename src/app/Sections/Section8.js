@@ -77,23 +77,23 @@ export default function Section8() {
   return (
     <section
       ref={sectionRef}
-      className="px-8 py-16 mt-30 mx-auto max-w-[95rem]"
+      className="lg:px-8 px-4 py-8 lg:py-16  mx-auto max-w-[95rem]"
     >
       <motion.div
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.3 }}
-        className="flex flex-row items-start gap-40"
+        className="flex lg:flex-row flex-col items-start lg:gap-40 gap-10"
       >
         {/* Left Column */}
-        <div className="space-y-6">
+        <div className="lg:space-y-6 space-y-3">
           <motion.div
             ref={brandRef}
             variants={itemVariants}
             className="text-lg font-medium text-black"
           >
-            settle®
+            settle
           </motion.div>
 
           <motion.p
@@ -114,20 +114,21 @@ export default function Section8() {
           >
             <span className="text-[#737373]">Our approach is simple: </span>
             <span className="font-semibold">
-              we focus on functionality, speed, <br /> and clarity, ensuring
-              that every project serves a clear <br /> purpose without
-              unnecessary complexity.
+              we focus on functionality, speed,{" "}
+              <br className="lg:block hidden" /> and clarity, ensuring that
+              every project serves a clear <br className="lg:block hidden" />{" "}
+              purpose without unnecessary complexity.
             </span>
           </motion.h2>
 
           <motion.p
             ref={descriptionRef}
             variants={itemVariants}
-            className="text-[#737373] font-semibold text-lg lg:text-lg leading-tight mt-10"
+            className="text-[#737373] font-semibold text-base lg:text-lg leading-tight mt-10"
           >
-            We don't overpromise or use flashy marketing language. We simply
-            build well-designed, <br /> functional websites and strategies that
-            help businesses succeed.
+            We don't over promise or use flashy marketing language. We simply
+            build well-designed, <br className="lg:block hidden" /> functional
+            websites and strategies that help businesses succeed.
           </motion.p>
         </div>
       </motion.div>

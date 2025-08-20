@@ -94,11 +94,11 @@ export default function AnimatedStats() {
   ];
 
   return (
-    <div className="mt-30">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div className="mx-auto ">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
         {stats.map((stat, index) => (
           <div key={index} className="text-left">
-            <div className="text-2xl lg:text-3xl font-bold text-[#090909] mb-3">
+            <div className="text-4xl lg:text-6xl font-bold text-[#090909] mb-3">
               <AnimatedCounter
                 target={stat.value}
                 suffix={stat.suffix}

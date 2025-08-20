@@ -6,7 +6,7 @@ import { useState, useRef, useEffect } from "react";
 
 export default function Section1() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(true); // Start as true to match server
 
   const ref = useRef(null);
 
@@ -19,25 +19,18 @@ export default function Section1() {
   // Scale width from 100% to 80% as we scroll out
   const scaleX = useTransform(scrollYProgress, [0, 1], [1, 0.9]);
 
-  // Trigger loading state after component mounts
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsLoaded(true);
-    }, 100); // Small delay to ensure everything is mounted
-
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <motion.div
       ref={ref}
       style={{ scaleX }}
       className="origin-center relative min-h-screen overflow-hidden bg-black rounded-3xl mx-2 mt-16"
     >
-      {/* Video Background - Synchronized with content */}
+      {/* Video Background - Always visible, animate in with motion */}
       <motion.video
+        aria-hidden="true"
+        role="presentation"
         initial={{ opacity: 0 }}
-        animate={{ opacity: isLoaded ? 0.8 : 0 }}
+        animate={{ opacity: 0.8 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
         autoPlay
         muted
@@ -49,10 +42,10 @@ export default function Section1() {
         Your browser does not support the video tag.
       </motion.video>
 
-      {/* Dark Overlay - Synchronized */}
+      {/* Dark Overlay - Always visible, animate in with motion */}
       <motion.div
         initial={{ opacity: 0 }}
-        animate={{ opacity: isLoaded ? 1 : 0 }}
+        animate={{ opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
         className="absolute inset-0 bg-black/40"
       />
@@ -66,10 +59,7 @@ export default function Section1() {
                 {/* Decorative Plus */}
                 <motion.div
                   initial={{ opacity: 0, scale: 0 }}
-                  animate={{
-                    opacity: isLoaded ? 1 : 0,
-                    scale: isLoaded ? 1 : 0,
-                  }}
+                  animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
                   className="text-white text-2xl"
                 >
@@ -79,13 +69,13 @@ export default function Section1() {
                 {/* Main Title */}
                 <motion.div
                   initial={{ opacity: 0, y: 50 }}
-                  animate={{ opacity: isLoaded ? 1 : 0, y: isLoaded ? 0 : 50 }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
                   className="space-y-4"
                 >
                   <h1 className="text-6xl lg:text-[250px] font-bold text-white leading-none">
                     Settle
-                    <span className="text-4xl lg:text-9xl align-super">®</span>
+                    <span className="text-4xl lg:text-9xl align-super"></span>
                   </h1>
                   {/* <h2 className="text-4xl lg:text-6xl font-bold text-white text-right mr-16">
                     Studio
@@ -95,21 +85,17 @@ export default function Section1() {
                 {/* Tagline */}
                 <motion.p
                   initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: isLoaded ? 1 : 0, y: isLoaded ? 0 : 30 }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.4, ease: "easeOut" }}
-                  className="text-white text-lg lg:text-xl max-w-lg leading-relaxed"
+                  className="text-white text-base lg:text-xl max-w-lg md:text-center text-start"
                 >
-                  Building brands, creatively! Marketing That Moves People—And
-                  Metrics
+                  Building brands, creatively!
                 </motion.p>
 
                 {/* Decorative Plus */}
                 <motion.div
                   initial={{ opacity: 0, scale: 0 }}
-                  animate={{
-                    opacity: isLoaded ? 1 : 0,
-                    scale: isLoaded ? 1 : 0,
-                  }}
+                  animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.6, delay: 0.5, ease: "easeOut" }}
                   className="text-white text-2xl"
                 >
@@ -122,10 +108,7 @@ export default function Section1() {
                 {/* Decorative Plus */}
                 <motion.div
                   initial={{ opacity: 0, scale: 0 }}
-                  animate={{
-                    opacity: isLoaded ? 1 : 0,
-                    scale: isLoaded ? 1 : 0,
-                  }}
+                  animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
                   className="text-white text-2xl text-right"
                 >
@@ -135,20 +118,21 @@ export default function Section1() {
                 {/* Services List */}
                 <motion.div
                   initial={{ opacity: 0, x: 50 }}
-                  animate={{ opacity: isLoaded ? 1 : 0, x: isLoaded ? 0 : 50 }}
+                  animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
                   className="space-y-4 text-right"
                 >
-                  <div className="text-white text-xl lg:text-2xl font-medium">
-                    Branding and Visual Identity
-                  </div>
-                  <div className="text-white text-xl lg:text-2xl font-medium">
-                    Social Media Marketing
-                  </div>
-                  <div className="text-white text-xl lg:text-2xl font-medium">
+                  <div className="text-white text-base lg:text-2xl font-medium">
                     Content Creation
                   </div>
-                  <div className="text-white text-xl lg:text-2xl font-medium">
+                  <div className="text-white text-base lg:text-2xl font-medium">
+                    Social Media Marketing
+                  </div>
+                  <div className="text-white text-base lg:text-2xl font-medium">
+                    Branding and Visual Identity
+                  </div>
+
+                  <div className="text-white text-base lg:text-2xl font-medium">
                     Growth Marketing & Community Building
                   </div>
                 </motion.div>
@@ -156,10 +140,7 @@ export default function Section1() {
                 {/* Decorative Plus */}
                 <motion.div
                   initial={{ opacity: 0, scale: 0 }}
-                  animate={{
-                    opacity: isLoaded ? 1 : 0,
-                    scale: isLoaded ? 1 : 0,
-                  }}
+                  animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.6, delay: 0.6, ease: "easeOut" }}
                   className="text-white text-2xl text-right"
                 >
@@ -169,29 +150,20 @@ export default function Section1() {
                 {/* Team Member Card */}
                 <motion.div
                   initial={{ opacity: 0, y: 50 }}
-                  animate={{ opacity: isLoaded ? 1 : 0, y: isLoaded ? 0 : 50 }}
+                  animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, delay: 0.7, ease: "easeOut" }}
                   className="flex justify-end"
                 >
                   <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-6 max-w-sm">
                     <div className="flex items-center space-x-4">
-                      {/* <img
-                        src="/placeholder.svg?height=80&width=80"
-                        alt="Founder & CEO"
-                        className="w-20 h-20 rounded-xl object-cover"
-                      /> */}
                       <div className="flex-1">
                         <div className="text-sm text-gray-600 mb-1">
                           Founder & CEO of Settle
                         </div>
 
-                        <div className="text-lg font-bold text-[#090909] mb-3">
+                        <div className="text-lg font-bold text-[#090909]">
                           Abdullah Zafar
                         </div>
-                        <button className="bg-black cursor-pointer text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-800 transition-colors flex items-center space-x-2">
-                          <span>{"Let's talk"}</span>
-                          <div className="w-2 h-2 bg-green-400 rounded-full"></div>
-                        </button>
                       </div>
                     </div>
                   </div>
@@ -204,13 +176,13 @@ export default function Section1() {
         {/* Footer */}
         <motion.footer
           initial={{ opacity: 0 }}
-          animate={{ opacity: isLoaded ? 1 : 0 }}
+          animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.8, ease: "easeOut" }}
           className="p-6 lg:p-8"
         >
           <div className="flex flex-col lg:flex-row justify-between items-center space-y-4 lg:space-y-0">
             <div className="text-white text-sm">
-              © 2025 Settle<span className="text-xs">®</span> Studio
+              © 2025 Settle<span className="text-xs"></span>
             </div>
           </div>
         </motion.footer>

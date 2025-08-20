@@ -13,6 +13,7 @@ import Section9 from "./Sections/Section9";
 import Navbar from "./Sections/Navbar";
 import Section10 from "./Sections/Section10";
 import Section11 from "./Sections/Section11";
+import WhatsAppFloat from "./Sections/WhatsAppFloat"; // Import the WhatsApp component
 
 // SplashText Component
 const SplashText = ({ text = "settle", onFinish }) => {
@@ -117,6 +118,9 @@ const SettleWebsite = () => {
         )}
       </AnimatePresence>
 
+      {/* WhatsApp Float Button - Always visible after splash */}
+      <WhatsAppFloat />
+
       {/* Main content container */}
       <div className="w-full m-0">
         {!showSplash && <Navbar isLoaded={isLoaded} />}
@@ -129,28 +133,28 @@ const SettleWebsite = () => {
           <section className="snap-start">
             <Section2 />
           </section>
-          <section className="snap-start">
+          <section id="projects" className="snap-start">
             <Section3 />
           </section>
-          <section className="snap-start">
-            <Section4 />
-          </section>
-          <section className="snap-start mx-2">
-            <Section5 />
-          </section>
-          <section className="snap-start">
+          <section id="about-us" className="snap-start lg:mt-32 mt-10">
             <Section6 />
           </section>
-          <section className="snap-start">
+          <section id="services" className="snap-start mx-2 lg:mt-32 mt-10">
+            <Section5 />
+          </section>
+          <section className="snap-start lg:mt-32 mt-10">
+            <Section4 />
+          </section>
+          <section className="snap-start lg:mt-32 mt-10">
             <Section7 />
           </section>
-          <section className="snap-start">
+          <section className="snap-start lg:mt-32 mt-10">
             <Section8 />
           </section>
-          <section className="snap-start ">
+          <section className="snap-start lg:mt-32 mt-10">
             <Section9 />
           </section>
-          <section className="snap-start ">
+          <section className="snap-start lg:mt-32 mt-10">
             <Section10 />
           </section>
           <section className="snap-start ">
