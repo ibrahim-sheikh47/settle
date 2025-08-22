@@ -119,7 +119,7 @@ const SettleWebsite = () => {
       </AnimatePresence>
 
       {/* WhatsApp Float Button - Always visible after splash */}
-      <WhatsAppFloat />
+      {/* <WhatsAppFloat /> */}
 
       {/* Main content container */}
       <div className="w-full m-0">
@@ -128,7 +128,6 @@ const SettleWebsite = () => {
           <Section1 />
         </section>
 
-        {/* Remaining sections with snap scrolling */}
         <div className="snap-y snap-mandatory scroll-smooth w-full">
           <section className="snap-start">
             <Section2 />

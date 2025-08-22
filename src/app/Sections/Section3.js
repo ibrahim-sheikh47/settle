@@ -2,10 +2,10 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import AnimatedPixelsLoop from "./AnimatedPixelsLoop";
 
 export default function Section3() {
   const router = useRouter();
+  const [isNavigating, setIsNavigating] = useState(false);
 
   const projects = [
     {
@@ -53,8 +53,14 @@ export default function Section3() {
   ];
 
   const handleProjectClick = (slug) => {
-    // Immediate navigation without waiting for animations
-    router.push(`/projects/${slug}`);
+    if (isNavigating) return; // Prevent multiple clicks
+
+    setIsNavigating(true);
+
+    // Small delay to ensure loader appears, then navigate
+    setTimeout(() => {
+      router.push(`/projects/${slug}`);
+    }, 100);
   };
 
   // Animation variants
@@ -76,7 +82,6 @@ export default function Section3() {
 
   return (
     <section className="min-h-screen bg-[#f5f5f5] lg:px-8 px-4">
-      {/* <AnimatedPixelsLoop/> */}
       <div className="max-w-[90rem] mx-auto">
         {/* Header */}
         <motion.div
@@ -91,12 +96,15 @@ export default function Section3() {
             variants={itemVariants}
           >
             <div>
-              <h1 className="lg:text-[150px] text-4xl font-bold text-[#090909] mb-2">
+              <h1 className="lg:text-[150px] text-4xl font-bold text-[#090909] lg:mb-0 mb-2">
                 Projects.
               </h1>
             </div>
           </motion.div>
-          <motion.div className="max-w-xs text-center lg:text-right" variants={itemVariants}>
+          <motion.div
+            className="max-w-xs text-center lg:text-right"
+            variants={itemVariants}
+          >
             <p className="text-[#090909] opacity-70 lg:text-base text-xs">
               We've helped businesses across industries achieve their goals.
               Here are some of our recent projects.
@@ -117,6 +125,7 @@ export default function Section3() {
               key={project.id}
               project={project}
               onClick={() => handleProjectClick(project.slug)}
+              disabled={isNavigating}
             />
           ))}
         </motion.div>
@@ -126,12 +135,11 @@ export default function Section3() {
 }
 
 // Tilt Card Component
-function TiltCard({ project, onClick }) {
+function TiltCard({ project, onClick, disabled }) {
   const [rotate, setRotate] = useState({ x: 0, y: 0 });
-  const [isClicked, setIsClicked] = useState(false);
 
   const handleMouseMove = (e) => {
-    if (isClicked) return; // Don't update rotation if clicked
+    if (disabled) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const x = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
     const y = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
@@ -139,13 +147,13 @@ function TiltCard({ project, onClick }) {
   };
 
   const handleMouseLeave = () => {
-    if (isClicked) return;
+    if (disabled) return;
     setRotate({ x: 0, y: 0 });
   };
 
   const handleClick = () => {
-    setIsClicked(true);
-    onClick(); // Immediate navigation
+    if (disabled) return;
+    onClick();
   };
 
   return (
@@ -160,7 +168,7 @@ function TiltCard({ project, onClick }) {
       }}
     >
       {/* Card Header */}
-      <div className="flex items-center justify-between mb-2 bg-white px-5 py-3 rounded-2xl">
+      <div className="flex items-center justify-between mb-2 bg-white px-5 py-3 rounded-2xl mt-16">
         <div className="flex items-center gap-2">
           <h3 className="text-lg font-bold text-[#090909]">{project.title}</h3>
           <span className="text-[#090909] opacity-50 text-xs ml-5">
@@ -179,45 +187,39 @@ function TiltCard({ project, onClick }) {
 
       {/* Tilt + Hover Card */}
       <motion.div
-        className="group relative h-[500px] rounded-3xl overflow-hidden cursor-pointer"
+        className={`group relative h-[500px] rounded-3xl overflow-hidden transition-opacity ${
+          disabled
+            ? "cursor-wait opacity-70 pointer-events-none"
+            : "cursor-pointer hover:opacity-95"
+        }`}
         style={{ rotateX: rotate.x, rotateY: -rotate.y }}
-        whileHover={!isClicked ? { scale: 1.02 } : {}}
-        whileTap={{ scale: 0.98 }}
-        transition={{ duration: 0.1, ease: "easeOut" }} // Faster transition
+        whileHover={!disabled ? { scale: 1.02 } : {}}
+        transition={{ duration: 0.3, ease: "easeOut" }}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         onClick={handleClick}
       >
         {/* Image */}
-        <motion.div
-          className="group relative h-[500px] rounded-3xl overflow-hidden"
-          style={{ rotateX: rotate.x, rotateY: -rotate.y }}
-          whileHover={!isClicked ? { scale: 1.001 } : {}}
-          transition={{ duration: 0.1, ease: "easeOut" }} // Faster transition
-        >
+        <div className="relative h-[500px] rounded-3xl overflow-hidden">
           <img
             src={project.image}
             alt={project.title}
-            className="absolute inset-0 w-full h-full object-cover p-1 rounded-3xl bg-white transition-all duration-200 ease-out group-hover:blur-sm group-hover:scale-101"
+            className="absolute inset-0 w-full h-full object-cover p-1 rounded-3xl bg-white transition-all duration-300 ease-out group-hover:blur-sm group-hover:scale-105"
           />
-        </motion.div>
+        </div>
 
         {/* Overlay */}
-        <motion.div
-          className="absolute inset-0 flex items-center justify-center"
-          initial={{ opacity: 1 }}
-          transition={{ duration: 0.2 }}
-        >
+        <div className="absolute inset-0 flex items-center justify-center">
           <motion.div
-            className="flex items-center gap-3 px-4 py-2 rounded-full bg-[#f5f5f5]"
-            transition={{ duration: 0.1 }}
-            whileHover={!isClicked ? { scale: 1.05 } : {}}
+            className="flex items-center gap-3 px-4 py-2 rounded-full bg-[#f5f5f5] shadow-lg"
+            transition={{ duration: 0.2 }}
+            whileHover={!disabled ? { scale: 1.05 } : {}}
           >
             <span className="text-[#090909] font-bold text-base">
               {project.title.replace(".", "")}
             </span>
           </motion.div>
-        </motion.div>
+        </div>
       </motion.div>
     </motion.div>
   );

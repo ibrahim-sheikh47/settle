@@ -1,6 +1,7 @@
 // app/layout.js
 import { Inter } from "next/font/google";
 import "./globals.css";
+import SmokeyCursor from "@/components/lightswind/smokey-cursor";
 
 // Load Inter with CSS variable
 const inter = Inter({
@@ -16,7 +17,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} antialiased`}>{children}</body>
+      <body className={`${inter.variable} antialiased`}>
+        <SmokeyCursor /> {/* ✅ Cursor effect inside body */}
+        {children}
+      </body>
     </html>
   );
 }
