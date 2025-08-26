@@ -5,12 +5,13 @@ import { projectsData } from "../../lib/projectsData";
 
 export async function generateStaticParams() {
   return Object.keys(projectsData).map((slug) => ({
-    slug: slug,
+    slug,
   }));
 }
 
 export async function generateMetadata({ params }) {
-  const project = projectsData[params.slug];
+  const { slug } = await params; // ✅ await params
+  const project = projectsData[slug];
 
   if (!project) {
     return {
@@ -29,8 +30,9 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function ProjectDetailPage({ params }) {
-  const project = projectsData[params.slug];
+export default async function ProjectDetailPage({ params }) {
+  const { slug } = await params; // ✅ await params
+  const project = projectsData[slug];
 
   if (!project) {
     notFound();

@@ -168,7 +168,7 @@ function TiltCard({ project, onClick, disabled }) {
       }}
     >
       {/* Card Header */}
-      <div className="flex items-center justify-between mb-2 bg-white px-5 py-3 rounded-2xl mt-16">
+      <div className="flex items-center justify-between mb-2 bg-white px-5 py-3 rounded-2xl mt-8">
         <div className="flex items-center gap-2">
           <h3 className="text-lg font-bold text-[#090909]">{project.title}</h3>
           <span className="text-[#090909] opacity-50 text-xs ml-5">

@@ -140,6 +140,7 @@ export default function Section11() {
                       placeholder="hello@site.com"
                       className="w-full px-4 py-3 bg-gray-50 border-0 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-200"
                       required
+                      suppressHydrationWarning={true}
                     />
                   </div>
 

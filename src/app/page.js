@@ -119,12 +119,12 @@ const SettleWebsite = () => {
       </AnimatePresence>
 
       {/* WhatsApp Float Button - Always visible after splash */}
-      {/* <WhatsAppFloat /> */}
+      <WhatsAppFloat />
 
       {/* Main content container */}
       <div className="w-full m-0">
         {!showSplash && <Navbar isLoaded={isLoaded} />}
-        <section className="snap-start ">
+        <section className="snap-start overflow-x-hidden">
           <Section1 />
         </section>
 
@@ -147,9 +147,9 @@ const SettleWebsite = () => {
           <section className="snap-start lg:mt-32 mt-10">
             <Section7 />
           </section>
-          <section className="snap-start lg:mt-32 mt-10">
+          {/* <section className="snap-start lg:mt-32 mt-10">
             <Section8 />
-          </section>
+          </section> */}
           <section className="snap-start lg:mt-32 mt-10">
             <Section9 />
           </section>

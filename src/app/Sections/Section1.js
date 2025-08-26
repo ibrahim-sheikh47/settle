@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
+import OrbitCard from "@/components/lightswind/OrbitCard";
 
 export default function Section1() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -147,27 +148,14 @@ export default function Section1() {
                   +
                 </motion.div>
 
-                {/* Team Member Card */}
-                <motion.div
-                  initial={{ opacity: 0, y: 50 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.7, ease: "easeOut" }}
-                  className="flex justify-end"
-                >
-                  <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-6 max-w-sm">
-                    <div className="flex items-center space-x-4">
-                      <div className="flex-1">
-                        <div className="text-sm text-gray-600 mb-1">
-                          Founder & CEO of Settle
-                        </div>
-
-                        <div className="text-lg font-bold text-[#090909]">
-                          Abdullah Zafar
-                        </div>
-                      </div>
+                <div className="flex justify-end">
+                  <OrbitCard className={"max-w-sm"}>
+                    <div className="text-center font-bold text-white">
+                      <h1 className="text-base font-bold">Abdullah Zafar</h1>
+                      <p className="text-sm mt-1 opacity-60">Founder &amp; CEO of Settle</p>
                     </div>
-                  </div>
-                </motion.div>
+                  </OrbitCard>
+                </div>
               </div>
             </div>
           </div>

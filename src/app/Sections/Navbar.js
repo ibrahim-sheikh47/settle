@@ -5,7 +5,7 @@ import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
-export default function Navbar({ isLoaded }) {
+export default function Navbar({ isLoaded, hideLinks = false }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
@@ -24,66 +24,81 @@ export default function Navbar({ isLoaded }) {
             height={60} // adjust as needed
             className="object-contain"
           />
-          <a
-            onClick={(e) => {
-              e.preventDefault();
-              document.querySelector("#about-us")?.scrollIntoView({
-                behavior: "smooth",
-              });
-            }}
-            className="hover:text-gray-800 transition-colors cursor-pointer"
-          >
-            About us
-          </a>
-          <a
-            onClick={(e) => {
-              e.preventDefault();
-              document.querySelector("#projects")?.scrollIntoView({
-                behavior: "smooth",
-              });
-            }}
-            className="hover:text-gray-800 transition-colors cursor-pointer"
-          >
-            Projects
-          </a>
+          {!hideLinks && (
+            <>
+              <a
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.querySelector("#about-us")?.scrollIntoView({
+                    behavior: "smooth",
+                  });
+                }}
+                className="hover:text-gray-800 transition-colors cursor-pointer"
+              >
+                About us
+              </a>
+              <a
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.querySelector("#projects")?.scrollIntoView({
+                    behavior: "smooth",
+                  });
+                }}
+                className="hover:text-gray-800 transition-colors cursor-pointer"
+              >
+                Projects
+              </a>
 
-          <a
-            onClick={(e) => {
-              e.preventDefault();
-              document.querySelector("#services")?.scrollIntoView({
-                behavior: "smooth",
-              });
-            }}
-            className="hover:text-gray-800 transition-colors cursor-pointer"
-          >
-            Services
-          </a>
+              <a
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.querySelector("#services")?.scrollIntoView({
+                    behavior: "smooth",
+                  });
+                }}
+                className="hover:text-gray-800 transition-colors cursor-pointer"
+              >
+                Services
+              </a>
 
-          <a
-            onClick={(e) => {
-              e.preventDefault();
-              document.querySelector("#contact")?.scrollIntoView({
-                behavior: "smooth",
-              });
-            }}
-            className="hover:text-gray-800 transition-colors cursor-pointer"
-          >
-            Contact
-          </a>
+              <a
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.querySelector("#contact")?.scrollIntoView({
+                    behavior: "smooth",
+                  });
+                }}
+                className="hover:text-gray-800 transition-colors cursor-pointer"
+              >
+                Contact
+              </a>
+            </>
+          )}
         </div>
 
-        <button
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="lg:hidden text-black"
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-          suppressHydrationWarning={true}
-        >
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {!hideLinks && (
+          <div className="flex items-center justify-between w-full">
+            <Image
+              src="/logoWtextBlack.png"
+              alt="Logo"
+              width={130} // same as w-40 (40 * 4 = 160px)
+              height={50} // adjust as needed
+              className="object-contain -ml-5"
+            />
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="lg:hidden text-black"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              suppressHydrationWarning={true}
+            >
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+        )}
       </motion.nav>
 
       {/* Mobile Menu */}
-      {isMenuOpen && (
+      {isMenuOpen && !hideLinks && (
         <motion.div
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}

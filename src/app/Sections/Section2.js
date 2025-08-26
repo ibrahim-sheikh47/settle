@@ -56,7 +56,7 @@ export default function Section2() {
       className="min-h-screen flex flex-col items-center justify-center md:-mt-30 -mt-10"
     >
       <motion.h1
-        className="text-6xl font-extrabold text-[#090909] mb-4 -z-10"
+        className="lg:text-6xl text-4xl font-extrabold text-[#090909] mb-4"
         initial={{ scale: 0.8, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 0.2, duration: 0.8 }}

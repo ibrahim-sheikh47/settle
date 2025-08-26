@@ -18,6 +18,12 @@ const ProjectPage = ({ projectData }) => {
   const contentRef = useRef(null);
   const featuresRef = useRef(null);
   const [active, setActive] = useState(0);
+  const [isClient, setIsClient] = useState(false);
+
+  // Track if we're on the client side
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   // Carousel images - replace with actual different images
   const carouselImages = [
@@ -27,6 +33,8 @@ const ProjectPage = ({ projectData }) => {
   ];
 
   useEffect(() => {
+    if (!isClient) return;
+
     const ctx = gsap.context(() => {
       // Hero image parallax
       if (imageRef.current && heroRef.current) {
@@ -83,7 +91,7 @@ const ProjectPage = ({ projectData }) => {
     });
 
     return () => ctx.revert();
-  }, []);
+  }, [isClient]);
 
   const details = [
     { label: "Year", value: projectData.year },
@@ -95,6 +103,8 @@ const ProjectPage = ({ projectData }) => {
   const containerRef = useRef(null);
 
   useEffect(() => {
+    if (!isClient) return;
+
     const ctx = gsap.context(() => {
       if (containerRef.current) {
         gsap.fromTo(
@@ -115,7 +125,7 @@ const ProjectPage = ({ projectData }) => {
       }
     });
     return () => ctx.revert();
-  }, []);
+  }, [isClient]);
 
   // Auto-rotate carousel
   useEffect(() => {
@@ -134,6 +144,12 @@ const ProjectPage = ({ projectData }) => {
     return "scale-90 opacity-0 translate-x-0";
   };
 
+  // Helper function to get text indent based on screen size
+  const getTextIndent = () => {
+    if (!isClient) return "0";
+    return window.innerWidth >= 1024 ? "3em" : "0";
+  };
+
   // Page transition
   const pageVariants = {
     initial: { opacity: 0, y: 20 },
@@ -150,7 +166,7 @@ const ProjectPage = ({ projectData }) => {
         exit="exit"
       >
         {/* ✅ Navbar at the top */}
-        <Navbar isLoaded={true} />
+        <Navbar isLoaded={true} hideLinks={true} />
 
         <div className="mt-20 md:mt-32 lg:mt-48 p-4 md:p-6 lg:p-8 max-w-[100rem] mx-auto">
           <motion.p
@@ -183,7 +199,7 @@ const ProjectPage = ({ projectData }) => {
               <motion.p
                 style={{
                   textAlign: "left",
-                  textIndent: window?.innerWidth >= 1024 ? "3em" : "0",
+                  textIndent: getTextIndent(),
                 }}
                 className="text-lg md:text-xl lg:text-2xl font-semibold lg:mr-20 leading-tight max-w-full lg:max-w-2xl"
               >

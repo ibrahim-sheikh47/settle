@@ -126,7 +126,9 @@ const WhatsAppFloat = () => {
             onHoverStart={() => setIsHovered(true)}
             onHoverEnd={() => setIsHovered(false)}
             onClick={() => {
-              const message = encodeURIComponent("HELLO FROM SETTLE!");
+              const message = encodeURIComponent(
+                "Can I have more info about your work!"
+              );
               window.open(
                 `https://wa.me/923316714992?text=${message}`,
                 "_blank"

@@ -126,7 +126,7 @@ export default function Section9() {
         {/* Right cards container */}
         <div className="w-full lg:w-1/2 flex flex-col gap-4 sm:gap-6 lg:gap-2 md:grid md:grid-cols-2 lg:flex lg:flex-col">
           {/* Pagespeed Score */}
-          <div className="rounded-2xl h-[250px] lg:h-[300px] bg-white w-full flex flex-col gap-3 items-center justify-center p-6 lg:p-0">
+          <div className="rounded-2xl h-[250px] lg:h-[295px] bg-white w-full flex flex-col gap-3 items-center justify-center p-6 lg:p-0">
             <div className="w-20 h-20 sm:w-24 sm:h-24 lg:w-30 lg:h-30 rounded-full border-8 lg:border-15 border-[#f1f1f1] flex items-center justify-center">
               <p className="font-bold text-xl lg:text-xl">100</p>
             </div>
@@ -138,7 +138,7 @@ export default function Section9() {
           </div>
 
           {/* Chart */}
-          <div className="bg-white p-6 sm:p-8 lg:p-8 rounded-2xl w-full h-[250px] lg:h-[300px]">
+          <div className="bg-white p-6 sm:p-8 lg:p-8 rounded-2xl w-full h-[250px] lg:h-[295px]">
             {/* Header */}
             <div className="mb-6 lg:mb-8">
               <div className="flex items-baseline gap-2 mb-1">

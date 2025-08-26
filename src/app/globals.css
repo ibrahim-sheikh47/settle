@@ -4,7 +4,6 @@
 @tailwind utilities;
 @import "../components/lightswind.css";
 
-
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -23,9 +22,22 @@
   }
 }
 
-body {
+html, body {
   font-family: var(--font-inter), sans-serif;
-overflow-x: hidden;
-  background-color:#f5f5f5
+  background-color: #f5f5f5;
+  overflow-x: hidden;
+  overflow-y: scroll; /* Keep vertical scrolling */
+  -ms-overflow-style: none;  /* Hide scrollbar IE/Edge */
+  scrollbar-width: none;     /* Hide scrollbar Firefox */
+}
 
+/* Hide scrollbar for Chrome, Safari, Edge */
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* Hide scrollbar for IE, Edge */
+html {
+  -ms-overflow-style: none;
 }
