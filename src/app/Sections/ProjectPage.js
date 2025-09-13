@@ -19,6 +19,7 @@ const ProjectPage = ({ projectData }) => {
   const featuresRef = useRef(null);
   const [active, setActive] = useState(0);
   const [isClient, setIsClient] = useState(false);
+  const [isNavigating, setIsNavigating] = useState(false);
 
   // Track if we're on the client side
   useEffect(() => {
@@ -156,6 +157,15 @@ const ProjectPage = ({ projectData }) => {
     animate: { opacity: 1, y: 0, transition: { duration: 0.8 } },
     exit: { opacity: 0, y: -20, transition: { duration: 0.5 } },
   };
+  const handleBackClick = () => {
+    if (isNavigating) return;
+
+    setIsNavigating(true);
+
+    setTimeout(() => {
+      router.push("/");
+    }, 100);
+  };
 
   return (
     <>
@@ -168,7 +178,37 @@ const ProjectPage = ({ projectData }) => {
         {/* ✅ Navbar at the top */}
         <Navbar isLoaded={true} hideLinks={true} />
 
-        <div className="mt-20 md:mt-32 lg:mt-48 p-4 md:p-6 lg:p-8 max-w-[100rem] mx-auto">
+        <div className="mt-12 lg:mt-24 p-4 md:p-6 lg:p-8 max-w-[100rem] mx-auto">
+          <motion.div
+            className="mb-8 lg:ml-0 -ml-3"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <button
+              onClick={handleBackClick}
+              disabled={isNavigating}
+              className={`group flex items-center gap-2 px-4 py-2 text-[#090909] hover:bg-white rounded-full transition-all duration-300 ${
+                isNavigating ? "cursor-wait opacity-70" : "hover:scale-105"
+              }`}
+              suppressHydrationWarning={true}
+            >
+              <svg
+                className="w-5 h-5 transition-transform duration-300 group-hover:-translate-x-1"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M15 19l-7-7 7-7"
+                />
+              </svg>
+              <span className="font-medium">Back to Home</span>
+            </button>
+          </motion.div>
           <motion.p
             className="text-4xl sm:text-6xl md:text-8xl lg:text-[140px] font-[650] tracking-[-0.05em] cursor-default hover:text-[#74F5A1] break-words hyphens-auto"
             whileHover={{
@@ -335,6 +375,7 @@ const ProjectPage = ({ projectData }) => {
                   )
                 }
                 className="absolute left-4 md:left-8 top-1/2 transform -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white/80 hover:bg-white rounded-full flex items-center justify-center text-gray-600 hover:text-gray-800 z-30 shadow-lg transition-all duration-300 hover:scale-110"
+                suppressHydrationWarning={true}
               >
                 <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
               </button>

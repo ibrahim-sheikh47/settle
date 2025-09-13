@@ -76,15 +76,16 @@ export default function Navbar({ isLoaded, hideLinks = false }) {
           )}
         </div>
 
-        {!hideLinks && (
-          <div className="flex items-center justify-between w-full">
-            <Image
-              src="/logoWtextBlack.png"
-              alt="Logo"
-              width={130} // same as w-40 (40 * 4 = 160px)
-              height={50} // adjust as needed
-              className="object-contain -ml-5"
-            />
+        <div className="flex items-center justify-between w-full lg:hidden">
+          <Image
+            src="/logoWtextBlack.png"
+            alt="Logo"
+            width={130} // same as w-40 (40 * 4 = 160px)
+            height={50} // adjust as needed
+            className="object-contain -ml-5"
+          />
+
+          {!hideLinks && (
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="lg:hidden text-black"
@@ -93,8 +94,8 @@ export default function Navbar({ isLoaded, hideLinks = false }) {
             >
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
-          </div>
-        )}
+          )}
+        </div>
       </motion.nav>
 
       {/* Mobile Menu */}

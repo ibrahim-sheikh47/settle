@@ -63,6 +63,16 @@ export default function Section3() {
     }, 100);
   };
 
+  const handleSeeAllClick = () => {
+    if (isNavigating) return;
+
+    setIsNavigating(true);
+
+    setTimeout(() => {
+      router.push("/projects");
+    }, 100);
+  };
+
   // Animation variants
   const containerVariants = {
     hidden: {},
@@ -128,6 +138,33 @@ export default function Section3() {
               disabled={isNavigating}
             />
           ))}
+        </motion.div>
+
+        {/* See All Button */}
+        <motion.div
+          className="flex justify-center mt-16 lg:mt-20"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={itemVariants}
+        >
+          <motion.button
+            onClick={handleSeeAllClick}
+            disabled={isNavigating}
+            className={`group relative px-8 py-4 text-lg font-bold text-[#090909] bg-white rounded-full border-2 border-[#090909] transition-all duration-300 ${
+              isNavigating
+                ? "cursor-wait opacity-70"
+                : "hover:bg-[#090909] hover:text-white hover:scale-105"
+            }`}
+            whileHover={!isNavigating ? { scale: 1.05 } : {}}
+            whileTap={!isNavigating ? { scale: 0.95 } : {}}
+            suppressHydrationWarning={true}
+          >
+            <span className="relative z-10">
+              {isNavigating ? "Loading..." : "See All Projects"}
+            </span>
+            <div className="absolute inset-0 bg-[#090909] rounded-full scale-0 group-hover:scale-100 transition-transform duration-300 ease-out" />
+          </motion.button>
         </motion.div>
       </div>
     </section>
@@ -209,15 +246,28 @@ function TiltCard({ project, onClick, disabled }) {
         </div>
 
         {/* Overlay */}
-        <div className="absolute inset-0 flex items-center justify-center">
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
           <motion.div
-            className="flex items-center gap-3 px-4 py-2 rounded-full bg-[#f5f5f5] shadow-lg"
-            transition={{ duration: 0.2 }}
+            className="flex items-center gap-3 px-6 py-3 rounded-full bg-[#f5f5f5]/95 backdrop-blur-sm shadow-lg"
             whileHover={!disabled ? { scale: 1.05 } : {}}
+            transition={{ duration: 0.2 }}
           >
             <span className="text-[#090909] font-bold text-base">
-              {project.title.replace(".", "")}
+              View Project
             </span>
+            <svg
+              className="w-4 h-4 text-[#090909]"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M9 5l7 7-7 7"
+              />
+            </svg>
           </motion.div>
         </div>
       </motion.div>
