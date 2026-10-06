@@ -16,7 +16,7 @@ import Section11 from "./Sections/Section11";
 import WhatsAppFloat from "./Sections/WhatsAppFloat"; // Import the WhatsApp component
 
 // SplashText Component
-const SplashText = ({ text = "settle", onFinish }) => {
+const SplashText = ({ text = "logo", onFinish }) => {
   const containerVariants = {
     hidden: {},
     visible: {
@@ -64,12 +64,12 @@ const SplashText = ({ text = "settle", onFinish }) => {
       initial="hidden"
       animate="visible"
     >
-      <motion.img
-        src="./logo.png"
+      {/* <motion.img
+        src="./logo.webp"
         alt="logo"
         className="w-24 h-24 overflow-hidden"
         variants={logoVariants}
-      />
+      /> */}
 
       {text.split("").map((letter, index) => (
         <motion.span
@@ -113,7 +113,7 @@ const SettleWebsite = () => {
             transition={{ duration: 1, ease: "easeInOut" }}
             className="fixed inset-0 z-50 bg-[#090909] w-screen h-screen flex items-center justify-center"
           >
-            <SplashText text="settle" onFinish={() => setShowSplash(false)} />
+            <SplashText text="logo" onFinish={() => setShowSplash(false)} />
           </motion.div>
         )}
       </AnimatePresence>

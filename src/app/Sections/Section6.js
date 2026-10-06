@@ -23,7 +23,7 @@ export default function Section6() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <h2 className="text-xl font-bold lg:block hidden">
-              Settle <span className="text-sm align-super"></span>
+              Name <span className="text-sm align-super"></span>
             </h2>
           </motion.div>
           <motion.div

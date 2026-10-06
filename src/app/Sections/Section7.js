@@ -42,12 +42,15 @@ export default function Section7() {
             card.style.transform = "translateY(30px) scale(0.95)";
 
             // Animate in
-            setTimeout(() => {
-              card.style.transition =
-                "all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55)";
-              card.style.opacity = "1";
-              card.style.transform = "translateY(0px) scale(1)";
-            }, 300 + index * 200);
+            setTimeout(
+              () => {
+                card.style.transition =
+                  "all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55)";
+                card.style.opacity = "1";
+                card.style.transform = "translateY(0px) scale(1)";
+              },
+              300 + index * 200,
+            );
 
             // Add hover effects
             const handleMouseEnter = () => {
@@ -79,25 +82,25 @@ export default function Section7() {
       text: "Incredible team! They delivered exactly what we needed, on time and beyond expectations.",
       author: "James Carter",
       company: "Wilson & Co",
-      avatar: "/professional-man.png",
+      avatar: "/professional-man.webp",
     },
     {
       text: "A smooth process from start to finish. Highly professional team!",
       author: "Emily Davis",
       company: "StartUp Hub",
-      avatar: "/professional-woman-diverse.png",
+      avatar: "/professional-woman-diverse.webp",
     },
     {
       text: "Our new branding is exactly what we envisioned—clean, modern, and unique. #1 in our industry.",
       author: "Anna Martinez",
       company: "Marketing Director",
-      avatar: "/marketing-professional.png",
+      avatar: "/marketing-professional.webp",
     },
   ];
 
   const nextTestimonial = () => {
     setCurrentTestimonial((prev) =>
-      prev < testimonials.length - 1 ? prev + 1 : prev
+      prev < testimonials.length - 1 ? prev + 1 : prev,
     );
   };
 
@@ -217,7 +220,7 @@ export default function Section7() {
             className="space-y-4 flex"
           >
             <div className="text-lg font-medium text-[#090909] ml-auto">
-              settle
+              name
             </div>
           </motion.div>
         </div>
@@ -257,7 +260,7 @@ export default function Section7() {
             </p>
           </motion.div>
           <div className="text-right mt-4">
-            <div className="text-lg font-medium text-[#090909]">settle</div>
+            <div className="text-lg font-medium text-[#090909]">name</div>
           </div>
         </div>
 

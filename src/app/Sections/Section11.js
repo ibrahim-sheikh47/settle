@@ -91,7 +91,7 @@ export default function Section11() {
                 {/* Brand */}
                 <div className="mb-4 sm:mb-6">
                   <h3 className="text-sm sm:text-base font-bold text-[#090909] mb-2">
-                    settle
+                    name
                   </h3>
                   <h2 className="text-2xl sm:text-3xl font-bold text-[#090909]">
                     Have a project{" "}
@@ -200,7 +200,7 @@ export default function Section11() {
                   <p className="text-white text-base sm:text-lg lg:text-3xl">
                     Tell us about your project{" "}
                     <span className="opacity-60">
-                      —whether <br /> it's a website, SEO, or marketing.
+                      — whether <br /> it's a website, SEO, or marketing.
                     </span>
                   </p>
                 </motion.div>
@@ -256,7 +256,7 @@ export default function Section11() {
         >
           <div className="flex flex-col lg:flex-row justify-between items-center space-y-4 lg:space-y-0">
             <div className="text-white text-sm">
-              © 2025 settle<span className="text-xs"></span>
+              © 2025 name<span className="text-xs"></span>
             </div>
           </div>
         </motion.footer>

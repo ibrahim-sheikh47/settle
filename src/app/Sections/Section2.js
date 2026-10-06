@@ -18,20 +18,20 @@ export default function Section2() {
 
   // Company logos data - replace with your actual image paths
   const companies = [
-    { name: "Howdy", logo: "/howdy.png" },
-    { name: "The Cakery", logo: "/cakery.png" },
-    { name: "Chomp Chomp", logo: "/chomp.png" },
-    { name: "Cluckin", logo: "/cluckin.png" },
-    { name: "Damasco", logo: "/damasco.png" },
-    { name: "Bagh", logo: "/bagh.png" },
-    { name: "Banera", logo: "/baner.png" },
-    { name: "Fryd", logo: "/fryd.png" },
-    { name: "Mastani", logo: "/mastani.png" },
-    { name: "Muneeze Khalid", logo: "/muneeze.png" },
-    { name: "Mardo", logo: "/mardo.png" },
-    { name: "Pizza Junction", logo: "/pizza.png" },
-    { name: "Pret a plate", logo: "/pretaplate.png" },
-    { name: "Aslam Supermarket", logo: "/aslam.png" },
+    { name: "Company 1", logo: "/howdy.webp" },
+    { name: "Company 2", logo: "/cakery.webp" },
+    { name: "Company 3", logo: "/chomp.webp" },
+    { name: "Company 4", logo: "/cluckin.webp" },
+    { name: "Company 5", logo: "/damasco.webp" },
+    { name: "Company 6", logo: "/bagh.webp" },
+    { name: "Company 7", logo: "/baner.webp" },
+    { name: "Company 8", logo: "/fryd.webp" },
+    { name: "Company 9", logo: "/mastani.webp" },
+    { name: "Company 10", logo: "/muneeze.webp" },
+    { name: "Company 11", logo: "/mardo.webp" },
+    { name: "Company 12", logo: "/pizza.webp" },
+    { name: "Company 13", logo: "/pretaplate.webp" },
+    { name: "Company 14", logo: "/aslam.webp" },
   ];
 
   // Auto-scroll animation
@@ -171,7 +171,7 @@ export default function Section2() {
                     }}
                   />
                 </motion.div>
-              )
+              ),
             )}
           </motion.div>
         </div>

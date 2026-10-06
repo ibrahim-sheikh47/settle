@@ -12,7 +12,7 @@ export default function Section5() {
       title: "Social media marketing",
       description:
         "We build social media strategies that do more than just fill up a feed — they spark conversations, grow communities, and convert followers into loyal customers. From daily management to paid ad campaigns, we’ve got you covered.",
-      image: "/service1.png",
+      image: "/service1.webp",
       categories: ["Strategy ", "Management ", "Paid Ads", "4+"],
     },
     {
@@ -20,7 +20,7 @@ export default function Section5() {
       title: "Branding & Visual Identity",
       description:
         "Your brand is more than just a logo — it’s how the world sees, feels, and remembers you. We develop cohesive visual identities and branding systems that help you stand out, connect emotionally, and leave a lasting impression.",
-      image: "/service2.png",
+      image: "/service2.webp",
       categories: ["Logo ", "Guidelines ", "Brand Storytelling", "6+"],
     },
 
@@ -29,7 +29,7 @@ export default function Section5() {
       title: "Content Creation",
       description:
         "Content is the heartbeat of your digital presence. From scroll-stopping reels and cinematic videos to high-quality photos and animations, we create visuals that resonate with your audience and reflect your brand's essence.",
-      image: "/service3.png",
+      image: "/service3.webp",
       categories: [
         "Photography ",
         "Videography ",
@@ -44,7 +44,7 @@ export default function Section5() {
       title: "AI Integration",
       description:
         "We help you unlock the power of AI to scale your marketing smarter and faster. From generating on-brand content to building intelligent chatbots and predictive insights, our AI solutions bring efficiency, creativity, and results — without losing the human touch.",
-      image: "/service4.png",
+      image: "/service4.webp",
       categories: ["Automation ", "Content ", "Optimization", "8+"],
     },
     {
@@ -52,7 +52,7 @@ export default function Section5() {
       title: "Paid Advertising",
       description:
         "We use smart targeting, creative execution, and real-time analytics to build ad campaigns that deliver real results. Whether it's Meta or Google, we focus on ROAS, not just reach.",
-      image: "/service5.png",
+      image: "/service5.webp",
       categories: ["Meta Ads ", "Google Ads ", "Conversion Funnels", "8+"],
     },
     {
@@ -60,7 +60,7 @@ export default function Section5() {
       title: "Growth Marketing & Community Building",
       description:
         "We help brands grow with purpose. By nurturing communities and leveraging the right voices, we turn casual scrollers into engaged fans and brand advocates.",
-      image: "/service5.png",
+      image: "/service5.webp",
       categories: [
         "Audience Engagement",
         "Influencer Collaborations ",

@@ -93,7 +93,7 @@ export default function Section8() {
             variants={itemVariants}
             className="text-lg font-medium text-black"
           >
-            settle
+            name
           </motion.div>
 
           <motion.p

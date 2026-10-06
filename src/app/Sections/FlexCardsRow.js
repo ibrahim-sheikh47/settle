@@ -28,7 +28,7 @@ const FlexCardsRow = () => {
       id: "03",
       title: "Transparent pricing",
       subtitle: "with no hidden fees",
-      icon: "/chart-graph-analytics.png",
+      icon: "/chart-graph-analytics.PNG",
       dots: 3,
     },
     {

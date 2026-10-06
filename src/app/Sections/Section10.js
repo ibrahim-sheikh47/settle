@@ -104,39 +104,39 @@ export default function Section10() {
     {
       id: 1,
       question:
-        "What is Social Media Marketing and how can it help my business?",
+        " Question 1?",
       answer:
-        "We build social media strategies that go beyond just filling up a feed — they spark conversations, grow communities, and convert followers into loyal customers. From daily account management to paid ad campaigns, we help your brand connect and convert.",
+        "Answer 1",
     },
     {
       id: 2,
-      question: "What’s included in your Branding & Visual Identity service?",
+      question: "Question 2?",
       answer:
-        "Your brand is more than just a logo — it’s how people see, feel, and remember you. We create cohesive visual identities, brand guidelines, and storytelling systems that help you stand out, connect emotionally, and make a lasting impression.",
+        "Answer 2",
     },
     {
       id: 3,
-      question: "What types of Content Creation do you offer?",
+      question: "Question 3?",
       answer:
-        "Content is the heartbeat of your online presence. We produce scroll-stopping reels, cinematic videos, high-quality photography, animations, and more — all designed to resonate with your audience and reflect your brand’s unique personality.",
+        "Answer 3",
     },
     {
       id: 4,
-      question: "How can AI Integration improve my marketing?",
+      question: "Question 4?",
       answer:
-        "We help you leverage AI to work smarter and faster — from generating on-brand content to creating intelligent chatbots and predictive insights. Our AI solutions boost efficiency and creativity without losing the human touch.",
+        "Answer 4",
     },
     {
       id: 5,
-      question: "Do you manage Paid Advertising campaigns?",
+      question: "Question 5?",
       answer:
-        "Yes. We run data-driven ad campaigns on platforms like Meta and Google, focusing on ROAS (Return on Ad Spend) rather than just reach. Our approach combines smart targeting, creative execution, and real-time analytics to deliver measurable results.",
+        "Answer 5",
     },
     {
       id: 6,
-      question: "How do you approach Growth Marketing & Community Building?",
+      question: "Question 6?",
       answer:
-        "We help brands grow with purpose by nurturing engaged communities and partnering with the right influencers. Through audience engagement, loyalty programs, and authentic collaborations, we turn casual followers into brand advocates.",
+        "Answer 6",
     },
   ];
 

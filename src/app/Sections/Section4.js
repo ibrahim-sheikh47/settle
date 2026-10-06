@@ -24,7 +24,7 @@ function AnimatedCounter({ value }) {
     springValue.on("change", (latest) => {
       if (ref.current) {
         ref.current.textContent = Intl.NumberFormat("en-US").format(
-          Math.floor(latest)
+          Math.floor(latest),
         );
       }
     });

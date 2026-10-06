@@ -15,7 +15,7 @@ export default function Section9() {
   const imageScale = useTransform(
     scrollYProgress,
     [0, 0.5, 1],
-    [1.05, 1, 1.02]
+    [1.05, 1, 1.02],
   );
   const imageRotateX = useTransform(scrollYProgress, [0, 0.5, 1], [8, 0, -5]);
 
@@ -38,7 +38,7 @@ export default function Section9() {
         ref={containerRef}
       >
         <motion.img
-          src="/3d-photo.png"
+          src="/3d-photo.webp"
           alt="Profile"
           className="absolute top-42 overflow-visible right-20 w-[280px] h-[300px] rounded-2xl object-cover lg:block hidden"
           style={{
@@ -51,7 +51,7 @@ export default function Section9() {
           }}
         />
         <motion.img
-          src="/3d-photo.png"
+          src="/3d-photo.webp"
           alt="Profile"
           className="absolute top-22 overflow-visible right-0 w-[200px] h-[250px] rounded-2xl object-cover block lg:hidden"
           style={{
@@ -77,7 +77,7 @@ export default function Section9() {
           {/* Center brand logo */}
           <div className="text-center sm:text-left lg:absolute lg:left-10 lg:top-1/2 lg:-translate-y-1/2 mb-8 sm:mb-12 lg:mb-0">
             <p className="text-4xl sm:text-5xl md:text-6xl lg:text-6xl font-bold">
-              Settle
+              Name
             </p>
           </div>
 

@@ -16,14 +16,15 @@ export default function Navbar({ isLoaded, hideLinks = false }) {
         transition={{ duration: 0.6, ease: "easeOut" }}
         className="fixed top-0 left-0 w-full z-50 h-16 px-5 bg-[#f5f5f5] m-0 flex items-center"
       >
-        <div className="hidden lg:flex items-center justify-between w-full space-x-8 text-[#090909] font-medium">
-          <Image
-            src="/logoWtextBlack.png"
+        <div className="hidden lg:flex items-center justify-between w-full space-x-8 text-[#090909] font-medium text-black">
+          {/* <Image
+            src="/logoWtextBlack.webp"
             alt="Logo"
             width={160} // same as w-40 (40 * 4 = 160px)
             height={60} // adjust as needed
             className="object-contain"
-          />
+          /> */}
+          LOGO HERE
           {!hideLinks && (
             <>
               <a
@@ -78,7 +79,7 @@ export default function Navbar({ isLoaded, hideLinks = false }) {
 
         <div className="flex items-center justify-between w-full lg:hidden">
           <Image
-            src="/logoWtextBlack.png"
+            src="/logoWtextBlack.webp"
             alt="Logo"
             width={130} // same as w-40 (40 * 4 = 160px)
             height={50} // adjust as needed

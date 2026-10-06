@@ -75,7 +75,7 @@ export default function Section1() {
                   className="space-y-4"
                 >
                   <h1 className="text-6xl lg:text-[250px] font-bold text-white leading-none">
-                    Settle
+                    Name
                     <span className="text-4xl lg:text-9xl align-super"></span>
                   </h1>
                   {/* <h2 className="text-4xl lg:text-6xl font-bold text-white text-right mr-16">
@@ -151,8 +151,8 @@ export default function Section1() {
                 <div className="flex justify-end">
                   <OrbitCard className={"max-w-sm"}>
                     <div className="text-center font-bold text-white">
-                      <h1 className="text-base font-bold">Abdullah Zafar</h1>
-                      <p className="text-sm mt-1 opacity-60">Founder &amp; CEO of Settle</p>
+                      <h1 className="text-base font-bold">CEO NAME</h1>
+                      <p className="text-sm mt-1 opacity-60">Founder &amp; CEO of " "</p>
                     </div>
                   </OrbitCard>
                 </div>
@@ -170,7 +170,7 @@ export default function Section1() {
         >
           <div className="flex flex-col lg:flex-row justify-between items-center space-y-4 lg:space-y-0">
             <div className="text-white text-sm">
-              © 2025 Settle<span className="text-xs"></span>
+              © 2025 Name<span className="text-xs"></span>
             </div>
           </div>
         </motion.footer>

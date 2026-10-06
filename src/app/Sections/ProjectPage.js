@@ -67,7 +67,7 @@ const ProjectPage = ({ projectData }) => {
               start: "top 80%",
               end: "bottom 20%",
             },
-          }
+          },
         );
       }
 
@@ -86,7 +86,7 @@ const ProjectPage = ({ projectData }) => {
               trigger: featuresRef.current,
               start: "top 85%",
             },
-          }
+          },
         );
       }
     });
@@ -121,7 +121,7 @@ const ProjectPage = ({ projectData }) => {
               trigger: containerRef.current,
               start: "top 80%",
             },
-          }
+          },
         );
       }
     });
@@ -284,7 +284,7 @@ const ProjectPage = ({ projectData }) => {
                 </div>
               </div>
               <Image
-                src={"./logo.png"}
+                src={"./logo.webp"}
                 alt="Project Logo"
                 width={40}
                 height={40}
@@ -347,7 +347,7 @@ const ProjectPage = ({ projectData }) => {
                   <motion.div
                     key={index}
                     className={`absolute top-0 w-full h-full transform transition-all duration-700 ease-in-out ${getCardAnimationClass(
-                      index
+                      index,
                     )}`}
                     style={{ transformStyle: "preserve-3d" }}
                   >
@@ -371,7 +371,8 @@ const ProjectPage = ({ projectData }) => {
                 onClick={() =>
                   setActive(
                     (prev) =>
-                      (prev - 1 + carouselImages.length) % carouselImages.length
+                      (prev - 1 + carouselImages.length) %
+                      carouselImages.length,
                   )
                 }
                 className="absolute left-4 md:left-8 top-1/2 transform -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white/80 hover:bg-white rounded-full flex items-center justify-center text-gray-600 hover:text-gray-800 z-30 shadow-lg transition-all duration-300 hover:scale-110"

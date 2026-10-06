@@ -171,7 +171,7 @@ const WhatsAppFloat = () => {
                 exit="exit"
               >
                 <div className="bg-gray-800 text-white px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap shadow-lg">
-                  Chat with us!
+                  Chat with me!
                   <div className="absolute left-full top-1/2 transform -translate-y-1/2">
                     <div className="border-l-8 border-l-gray-800 border-t-4 border-t-transparent border-b-4 border-b-transparent"></div>
                   </div>

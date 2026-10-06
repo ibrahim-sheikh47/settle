@@ -2,14 +2,14 @@
 import ProjectsPage from "../Sections/ProjectsPage";
 
 export const metadata = {
-  title: "Settle -  All Projects",
+  title: "Name -  All Projects",
   description:
     "Explore our complete portfolio of projects across various industries. Each project represents our commitment to excellence and innovation.",
   openGraph: {
-    title: "Settle -  All Projects",
+    title: "Name -  All Projects",
     description:
       "Explore our complete portfolio of projects across various industries.",
-    images: ["/logo.png"],
+    images: ["/logo.webp"],
   },
 };
 

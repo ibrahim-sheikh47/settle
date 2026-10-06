@@ -1,243 +1,127 @@
 // lib/projectsData.js
+const defaults = {
+  year: "2025",
+  category: "Category",
+  description:
+    "A short description of this project goes here. Briefly explain what the project is about and who it was built for.",
+  overview:
+    "A longer overview of the project goes here. Describe the goals, the scope of work, and the approach your team took to deliver the result.",
+  challenge:
+    "Describe the main challenge of this project here, and how your team solved it while balancing design, performance, and the client's needs.",
+  liveUrl: "https://example.com",
+  technologies: ["React", "Node.js", "MongoDB", "Tailwind CSS"],
+  stats: {
+    duration: "18",
+    team: "10",
+  },
+  features: [
+    {
+      title: "Feature One",
+      description:
+        "A short description of the first key feature of this project goes here.",
+    },
+    {
+      title: "Feature Two",
+      description:
+        "A short description of the second key feature of this project goes here.",
+    },
+    {
+      title: "Feature Three",
+      description:
+        "A short description of the third key feature of this project goes here.",
+    },
+  ],
+};
+
 export const projectsData = {
-  "arcadian-cafe": {
+  "project-1": {
+    ...defaults,
     id: 1,
-    title: "Arcadian Cafe",
-    slug: "arcadian-cafe",
-    year: "2025",
-    category: "Restaurant & Hospitality",
-    image: "/Arcadian.png",
-    description:
-      "A modern cafe experience that blends contemporary design with warm hospitality, creating the perfect atmosphere for coffee lovers and food enthusiasts.",
-    overview:
-      "Arcadian Cafe represents our vision of a modern dining space that seamlessly integrates digital ordering systems with a warm, welcoming atmosphere. The project focused on creating an intuitive user experience both online and in-person.",
-    challenge:
-      "The challenge was to modernize the traditional cafe experience while maintaining the personal touch that customers love. We needed to balance efficiency with ambiance, technology with human connection.",
-    liveUrl: "https://gda.gov.pk",
-    technologies: [
-      "React",
-      "Node.js",
-      "MongoDB",
-      "Redis",
-      "Tailwind CSS",
-      "Chart.js",
-    ],
-    stats: {
-      duration: "18",
-      team: "10",
-    },
-    features: [
-      {
-        title: "Project Tracking Dashboard",
-        description:
-          "Real-time monitoring of development projects with progress tracking, budget allocation, and milestone management.",
-      },
-      {
-        title: "Citizen Services Portal",
-        description:
-          "Digital services for permit applications, complaint filing, and public information access with document management.",
-      },
-      {
-        title: "Investment Opportunities Hub",
-        description:
-          "Comprehensive platform showcasing investment opportunities with detailed project information and application processes.",
-      },
-    ],
+    title: "Project 1",
+    slug: "project-1",
+    image: "/Arcadian.webp",
     gallery: [
-      "/Arcadian.png",
-      "/Arcadian.png",
-      "/Arcadian.png",
-      "/Arcadian.png",
+      "/Arcadian.webp",
+      "/Arcadian.webp",
+      "/Arcadian.webp",
+      "/Arcadian.webp",
     ],
   },
 
-  "arabian-delights": {
+  "project-2": {
+    ...defaults,
     id: 2,
-    title: "Arabian Delights",
-    slug: "arabian-delights",
-    year: "2025",
-    category: "Restaurant & Hospitality",
-    image: "/arabian.png",
-    description:
-      "A modern cafe experience that blends contemporary design with warm hospitality, creating the perfect atmosphere for coffee lovers and food enthusiasts.",
-    overview:
-      "Arabian Delights represents our vision of a modern dining space that seamlessly integrates digital ordering systems with a warm, welcoming atmosphere. The project focused on creating an intuitive user experience both online and in-person.",
-    challenge:
-      "The challenge was to modernize the traditional cafe experience while maintaining the personal touch that customers love. We needed to balance efficiency with ambiance, technology with human connection.",
-    liveUrl: "https://gda.gov.pk",
-    stats: {
-      duration: "18",
-      team: "10",
-    },
-    features: [
-      {
-        title: "Project Tracking Dashboard",
-        description:
-          "Real-time monitoring of development projects with progress tracking, budget allocation, and milestone management.",
-      },
-      {
-        title: "Citizen Services Portal",
-        description:
-          "Digital services for permit applications, complaint filing, and public information access with document management.",
-      },
-      {
-        title: "Investment Opportunities Hub",
-        description:
-          "Comprehensive platform showcasing investment opportunities with detailed project information and application processes.",
-      },
+    title: "Project 2",
+    slug: "project-2",
+    image: "/arabian.webp",
+    gallery: [
+      "/arabian.webp",
+      "/arabian.webp",
+      "/arabian.webp",
+      "/arabian.webp",
     ],
-    gallery: ["/arabian.png", "/arabian.png", "/arabian.png", "/arabian.png"],
   },
 
-  bagh: {
+  "project-3": {
+    ...defaults,
     id: 3,
-    title: "Bagh",
-    slug: "bagh",
-    year: "2025",
-    category: "Restaurant & Hospitality",
-    image: "/bagh2.png",
-    description:
-      "A modern cafe experience that blends contemporary design with warm hospitality, creating the perfect atmosphere for coffee lovers and food enthusiasts.",
-    overview:
-      "Bagh represents our vision of a modern dining space that seamlessly integrates digital ordering systems with a warm, welcoming atmosphere. The project focused on creating an intuitive user experience both online and in-person.",
-    challenge:
-      "The challenge was to modernize the traditional cafe experience while maintaining the personal touch that customers love. We needed to balance efficiency with ambiance, technology with human connection.",
-    liveUrl: "https://gda.gov.pk",
-    stats: {
-      duration: "18",
-      team: "10",
-    },
-    features: [
-      {
-        title: "Project Tracking Dashboard",
-        description:
-          "Real-time monitoring of development projects with progress tracking, budget allocation, and milestone management.",
-      },
-      {
-        title: "Citizen Services Portal",
-        description:
-          "Digital services for permit applications, complaint filing, and public information access with document management.",
-      },
-      {
-        title: "Investment Opportunities Hub",
-        description:
-          "Comprehensive platform showcasing investment opportunities with detailed project information and application processes.",
-      },
-    ],
-    gallery: ["/bagh2.png", "/bagh2.png", "/bagh2.png", "/bagh2.png"],
+    title: "Project 3",
+    slug: "project-3",
+    image: "/bagh2.webp",
+    gallery: ["/bagh2.webp", "/bagh2.webp", "/bagh2.webp", "/bagh2.webp"],
   },
 
-  "bundu-khan": {
+  "project-4": {
+    ...defaults,
     id: 4,
-    title: "Bundu Khan",
-    slug: "bundu-khan",
-    year: "2025",
-    category: "Restaurant & Hospitality",
-    image: "/bundu.png",
-    description:
-      "A modern cafe experience that blends contemporary design with warm hospitality, creating the perfect atmosphere for coffee lovers and food enthusiasts.",
-    overview:
-      "Bundu Khan represents our vision of a modern dining space that seamlessly integrates digital ordering systems with a warm, welcoming atmosphere. The project focused on creating an intuitive user experience both online and in-person.",
-    challenge:
-      "The challenge was to modernize the traditional cafe experience while maintaining the personal touch that customers love. We needed to balance efficiency with ambiance, technology with human connection.",
-    liveUrl: "https://gda.gov.pk",
-    stats: {
-      duration: "18",
-      team: "10",
-    },
-    features: [
-      {
-        title: "Project Tracking Dashboard",
-        description:
-          "Real-time monitoring of development projects with progress tracking, budget allocation, and milestone management.",
-      },
-      {
-        title: "Citizen Services Portal",
-        description:
-          "Digital services for permit applications, complaint filing, and public information access with document management.",
-      },
-      {
-        title: "Investment Opportunities Hub",
-        description:
-          "Comprehensive platform showcasing investment opportunities with detailed project information and application processes.",
-      },
-    ],
-    gallery: ["/bundu.png", "/bundu.png", "/bundu.png", "/bundu.png"],
+    title: "Project 4",
+    slug: "project-4",
+    image: "/bundu.webp",
+    gallery: ["/bundu.webp", "/bundu.webp", "/bundu.webp", "/bundu.webp"],
   },
 
-  "spice-arena": {
+  "project-5": {
+    ...defaults,
     id: 5,
-    title: "Spice Arena",
-    slug: "spice-arena",
-    year: "2025",
-    category: "Restaurant & Hospitality",
-    image: "/spice.png",
-    description:
-      "A modern cafe experience that blends contemporary design with warm hospitality, creating the perfect atmosphere for coffee lovers and food enthusiasts.",
-    overview:
-      "Spice Arena represents our vision of a modern dining space that seamlessly integrates digital ordering systems with a warm, welcoming atmosphere. The project focused on creating an intuitive user experience both online and in-person.",
-    challenge:
-      "The challenge was to modernize the traditional cafe experience while maintaining the personal touch that customers love. We needed to balance efficiency with ambiance, technology with human connection.",
-    liveUrl: "https://gda.gov.pk",
-    stats: {
-      duration: "18",
-      team: "10",
-    },
-    features: [
-      {
-        title: "Project Tracking Dashboard",
-        description:
-          "Real-time monitoring of development projects with progress tracking, budget allocation, and milestone management.",
-      },
-      {
-        title: "Citizen Services Portal",
-        description:
-          "Digital services for permit applications, complaint filing, and public information access with document management.",
-      },
-      {
-        title: "Investment Opportunities Hub",
-        description:
-          "Comprehensive platform showcasing investment opportunities with detailed project information and application processes.",
-      },
-    ],
-    gallery: ["/spice.png", "/spice.png", "/spice.png", "/spice.png"],
+    title: "Project 5",
+    slug: "project-5",
+    image: "/spice.webp",
+    gallery: ["/spice.webp", "/spice.webp", "/spice.webp", "/spice.webp"],
   },
 
-  "gwadar-development-authority": {
+  "project-6": {
+    ...defaults,
     id: 6,
-    title: "Gwadar Development Authority",
-    slug: "gwadar-development-authority",
-    year: "2025",
-    category: "Government",
-    image: "/gwadar.png",
-    description:
-      "A modern cafe experience that blends contemporary design with warm hospitality, creating the perfect atmosphere for coffee lovers and food enthusiasts.",
-    overview:
-      "Gwadar Development Authority represents our vision of a modern dining space that seamlessly integrates digital ordering systems with a warm, welcoming atmosphere. The project focused on creating an intuitive user experience both online and in-person.",
-    challenge:
-      "The challenge was to modernize the traditional cafe experience while maintaining the personal touch that customers love. We needed to balance efficiency with ambiance, technology with human connection.",
-    liveUrl: "https://gda.gov.pk",
-    stats: {
-      duration: "18",
-      team: "10",
-    },
-    features: [
-      {
-        title: "Project Tracking Dashboard",
-        description:
-          "Real-time monitoring of development projects with progress tracking, budget allocation, and milestone management.",
-      },
-      {
-        title: "Citizen Services Portal",
-        description:
-          "Digital services for permit applications, complaint filing, and public information access with document management.",
-      },
-      {
-        title: "Investment Opportunities Hub",
-        description:
-          "Comprehensive platform showcasing investment opportunities with detailed project information and application processes.",
-      },
-    ],
-    gallery: ["/gwadar.png", "/gwadar.png", "/gwadar.png", "/gwadar.png"],
+    title: "Project 6",
+    slug: "project-6",
+    image: "/gwadar.webp",
+    gallery: ["/gwadar.webp", "/gwadar.webp", "/gwadar.webp", "/gwadar.webp"],
+  },
+
+  "project-7": {
+    ...defaults,
+    id: 7,
+    title: "Project 7",
+    slug: "project-7",
+    image: "/gwadar.webp",
+    gallery: ["/gwadar.webp", "/gwadar.webp", "/gwadar.webp", "/gwadar.webp"],
+  },
+
+  "project-8": {
+    ...defaults,
+    id: 8,
+    title: "Project 8",
+    slug: "project-8",
+    image: "/gwadar.webp",
+    gallery: ["/gwadar.webp", "/gwadar.webp", "/gwadar.webp", "/gwadar.webp"],
+  },
+
+  "project-9": {
+    ...defaults,
+    id: 9,
+    title: "Project 9",
+    slug: "project-9",
+    image: "/gwadar.webp",
+    gallery: ["/gwadar.webp", "/gwadar.webp", "/gwadar.webp", "/gwadar.webp"],
   },
 };
